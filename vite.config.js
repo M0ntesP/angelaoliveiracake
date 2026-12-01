@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import { prerenderedSections, clientPhotosMarkup } from "./js/render.js";
+import { site } from "./js/site-data.js";
 
 // Grava no HTML o conteúdo que antes só aparecia depois do JavaScript (cabeçalho, rodapé,
 // catálogo, cardápio, vitrine). Assim buscadores e quem está sem JavaScript veem a página
@@ -9,6 +10,7 @@ function prerenderSiteContent() {
   return {
     name: "prerender-site-content",
     transformIndexHtml(html) {
+      html = html.replaceAll("{{whatsappPhone}}", site.whatsappPhone).replaceAll("{{phoneDisplay}}", site.phoneDisplay);
       const page = /<body[^>]*\bdata-page="([^"]+)"/.exec(html)?.[1];
       if (!page) return html;
       const sections = prerenderedSections(page);
