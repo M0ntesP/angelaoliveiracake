@@ -40,10 +40,6 @@ export const inspirations = {
     saved = saved.filter((item) => item !== name);
     persist();
   },
-  clear() {
-    saved = [];
-    persist();
-  },
   subscribe(listener) {
     listeners.add(listener);
     return () => listeners.delete(listener);

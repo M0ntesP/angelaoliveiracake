@@ -1,13 +1,14 @@
 import footerLogoAsset from "../src/assets/angela-logo-rodape-circular.png.asset.json" with { type: "json" };
 
 // Conteúdo do site em um só lugar para facilitar as atualizações.
+const whatsappPhone = "5511984383266";
 export const site = {
   name: "Ângela Oliveira",
   city: "São Paulo, SP",
-  whatsappPhone: "5511984383266",
+  whatsappPhone,
   phoneDisplay: "(11) 98438-3266",
-  // Link padrão do WhatsApp, com mensagem pronta. Use o mesmo formato (wa.me/número?text=...) em todo o site.
-  whatsapp: `https://wa.me/5511984383266?text=${encodeURIComponent("Olá, Ângela! Vim pelo site e gostaria de fazer uma encomenda.")}`,
+  // Único lugar do número: as páginas HTML usam {{whatsappPhone}} e {{phoneDisplay}}, trocados no build (vite.config.js).
+  whatsapp: `https://wa.me/${whatsappPhone}?text=${encodeURIComponent("Olá, Ângela! Vim pelo site e gostaria de fazer uma encomenda.")}`,
   email: "angelaoliveira.cakedesigner@gmail.com",
   instagram: "https://www.instagram.com/angelaoliveira.cakedesing/",
   links: "https://beacons.ai/angelacake",

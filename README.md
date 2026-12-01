@@ -6,7 +6,7 @@ Site institucional feito com HTML, CSS e JavaScript sem framework.
 
 - `index.html`, `catalogo.html`, `cardapio.html`, `portfolio.html`, `endereco.html`, `contato.html` e `404.html`: páginas de entrada do Vite, mantidas na raiz para preservar as URLs atuais.
 - `css/styles.css`: estilos e adaptação para celular.
-- `js/site-data.js`: textos, produtos, categorias e imagens.
+- `js/site-data.js`: textos, produtos, categorias e imagens. É o único lugar do número de WhatsApp: as páginas usam `{{whatsappPhone}}` e `{{phoneDisplay}}`, trocados no build.
 - `js/image-manifest.json`: dimensões e variantes responsivas das fotos otimizadas.
 - `js/main.js`: cabeçalho, rodapé, filtros e galeria.
 - `js/lightbox.js`: visualizador de fotos em tela cheia (catálogo e fotos de clientes).
@@ -36,4 +36,4 @@ As páginas usam imagens locais, metadados de compartilhamento e um sitemap. As 
 
 ## Abrir o site
 
-Instale as dependências com `npm install`, inicie com `npm run dev` e abra o endereço mostrado no terminal. Para gerar os arquivos publicados, use `npm run build`; eles serão criados na pasta `dist`.
+Instale as dependências com `npm install`, inicie com `npm run dev` e abra o endereço mostrado no terminal. Para gerar os arquivos publicados, use `npm run build`; eles serão criados na pasta `dist`. Para testar as contas da calculadora (tamanho e preço do bolo), use `npm test`.
